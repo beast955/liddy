@@ -36,16 +36,15 @@ Add them under **Settings → Secrets and variables → Actions** in the GitHub 
 Desktop Left / Right · New Note · Play/Pause · Next / Previous Track · Open App (launch or bring to front) ·
 Privacy Shield.
 
-**Privacy Shield** blurs every screen instantly, mutes every microphone at the system level (restored
-exactly afterwards), and if a camera is in use, turns it off in Zoom, Microsoft Teams, Webex or
-Google Meet (Chrome, Edge, Brave, Safari), then checks it actually stopped. Tap the zone again or click
-anywhere to undo it all, including turning the camera back on.
+**Privacy Shield** covers each screen with a brief fade, attempts to mute supported audio input devices, and can send the camera shortcut to Zoom, Microsoft Teams, Webex, or a Google Meet tab in Chrome, Edge, Brave, or Safari. It checks whether the camera stopped and shows the result in the overlay; locating the meeting and confirming camera state can take a few seconds. Camera control depends on the app, tab, and Accessibility permission, and may fail. When released, Liddy restores the microphone settings it saved and toggles the camera back on only if it confirmed that it had turned it off. Use the overlay status to confirm what happened; do not assume the camera is off if the status says it is still on or could not be checked. Tap the zone again or click anywhere on the overlay to release Privacy Shield.
 
 ## Permissions
 
 - **Accessibility**: required for desktop switching, media keys, New Note and meeting camera control.
 - **Input Monitoring**: some Macs need it before the motion sensor streams.
-- **Automation**: asked the first time Privacy Shield looks for a Google Meet tab.
+- **Automation**: requested when Privacy Shield searches browser tabs for Google Meet.
+
+The sensor interface is undocumented. This project records a successful hardware probe and tap study on one M3 MacBook Air 13-inch (Mac15,12), running macOS 27.0.1. Other model families in the compatibility list have not all been verified. In that one session, the best model scored 95% cross-validated accuracy on 60 labeled taps in a 2×2 grid (15 per zone, lid angle 130–131°); it does not establish accuracy under other conditions or on other machines.
 
 The local development build is ad-hoc signed. A production Developer ID build keeps a stable signature for macOS privacy permissions.
 
